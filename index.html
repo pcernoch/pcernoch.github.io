@@ -1,20 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jan Novák – CV</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { margin-bottom: 0; }
-  </style>
-</head>
-<body>
-  <h1>Jan Novák</h1>
-  <p>Vývojář · Praha · <a href="mailto:jan@vasedomena.cz">jan@vasedomena.cz</a></p>
-  <h2>Zkušenosti</h2>
-  <p>…</p>
-  <h2>Dovednosti</h2>
-  <p>…</p>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pavel Černoch – CV</title>
+    <meta
+      name="description"
+      content="Pavel Černoch – vývoj interních webových aplikací."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="window">
+      <div class="window-bar">
+        <span class="dot red"></span><span class="dot yellow"></span
+        ><span class="dot green"></span>
+        <span class="window-title">~/pavel-cernoch/cv.md</span>
+      </div>
+
+      <div class="window-body">
+        <header class="hero">
+          <p class="prompt">
+            <span class="user">pavel@dev</span>:<span class="path">~</span>$
+            whoami
+          </p>
+          <h1>Pavel Černoch<span class="cursor">_</span></h1>
+          <p class="role">// vývoj interních webových aplikací</p>
+          <p class="contact">
+            <a href="mailto:hello@pavelcernoch.dev">hello@pavelcernoch.dev</a>
+          </p>
+        </header>
+
+        <section>
+          <h2><span class="hash">#</span> o_mně</h2>
+          <p>
+            Navrhuji a vyvíjím interní webové aplikace, které firmám šetří čas –
+            od evidenčních systémů a administrací přes formuláře a workflow až
+            po reporty a dashboardy. Zajímá mě, aby nástroje byly rychlé,
+            přehledné a dobře se udržovaly.
+          </p>
+        </section>
+
+        <section>
+          <h2><span class="hash">#</span> zkušenosti</h2>
+
+          <!-- Doplňte vlastní pozice -->
+          <article class="job">
+            <div class="job-head">
+              <h3>Vývojář interních aplikací</h3>
+              <span class="date">20XX – současnost</span>
+            </div>
+            <p class="company">@ Název firmy</p>
+            <ul>
+              <li>
+                Vývoj a údržba interních webových nástrojů pro jednotlivá
+                oddělení.
+              </li>
+              <li>
+                Návrh databázového modelu a napojení na stávající systémy.
+              </li>
+              <li>Spolupráce s uživateli na zadání a postupném vylepšování.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <h3>Předchozí pozice</h3>
+              <span class="date">20XX – 20XX</span>
+            </div>
+            <p class="company">@ Název firmy</p>
+            <ul>
+              <li>Popis hlavní náplně práce.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section>
+          <h2><span class="hash">#</span> dovednosti</h2>
+          <!-- Upravte podle skutečných technologií -->
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>SQL</li>
+            <li>REST API</li>
+            <li>Git</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2><span class="hash">#</span> kontakt</h2>
+          <pre class="code"><span class="kw">const</span> contact = {
+  email: <a href="mailto:hello@pavelcernoch.dev">"hello@pavelcernoch.dev"</a>,
+};</pre>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>© <span id="year">2026</span> Pavel Černoch</p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
 </html>

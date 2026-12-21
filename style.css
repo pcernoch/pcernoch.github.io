@@ -4,7 +4,7 @@
   --border: #e2dcd2;
   --text: #24211e;
   --muted: #6f6860;
-  --accent: #1f6f5c;
+  ---accent: #c7994a;
   --accent-2: #b5542c;
   --warn: #8a7e70;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -19,7 +19,7 @@
     --border: #2f2c27;
     --text: #ece7df;
     --muted: #a39b90;
-    --accent: #5cc4a6;
+    --accent: #c7994a;
     --accent-2: #e8885f;
     --warn: #a39b90;
   }

@@ -64,7 +64,7 @@ a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
   height: 64px;
   cursor: crosshair;
 }
-.chameleon {
+.lizard {
   position: absolute;
   left: 12%;
   bottom: 50%;
@@ -73,7 +73,7 @@ a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
   color: var(--accent);
   opacity: 0.45;
   transform: rotate(-6deg) scaleX(-1); /* zrcadlově otočený, levá strana níž */
-  transform-origin: 50% 53%;  /* otáčí se kolem větve */
+  transform-origin: 50% 96%;  /* otáčí se kolem spodního okraje */
   pointer-events: none;
 }
 

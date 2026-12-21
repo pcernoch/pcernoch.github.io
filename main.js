@@ -19,11 +19,11 @@ document.getElementById("year").textContent = new Date().getFullYear();
   let mx = -1;
   let t = 0;
   let glow = 0; // 0 = zelená, 1 = plná duha (plynule se mění)
-  const cham = document.querySelector(".chameleon");
-  const CHAM_POS = 1; // kde na vlně chameleon stojí (0 = úplně vlevo, 1 = úplně vpravo)
-  const CHAM_LIFT = 8; // o kolik pixelů je větev nad vrcholem sloupce
-  // větev je v kresbě zhruba v 53 % výšky obrázku (271 z 512), ocas visí pod ní
-  const BRANCH = 271 / 512;
+  const liz = document.querySelector(".lizard");
+  const LIZ_POS = 1; // kde na vlně ještěrka sedí (0 = úplně vlevo, 1 = úplně vpravo)
+  const LIZ_LIFT = 8; // o kolik pixelů je ještěrka nad vrcholem sloupce
+  // spodní okraj kresby ještěrky je v 96 % výšky obrázku (61,3 z 64)
+  const BASE = 61.3 / 64;
 
   function draw() {
     const target = mx >= 0 ? 1 : 0;
@@ -39,11 +39,11 @@ document.getElementById("year").textContent = new Date().getFullYear();
     ctx.clearRect(0, 0, w, h);
     const step = w / N;
     const bw = Math.max(1.5, step * 0.45);
-    // chameleon nepřečnívá přes okraje; sloupec pod ním je ten pod jeho středem
-    const cw = cham ? cham.clientWidth : 0;
-    const chamLeft = CHAM_POS * (w - cw);
-    const ci = Math.min(N - 1, Math.max(0, Math.floor((chamLeft + cw / 2) / step)));
-    let chamBh = 0;
+    // ještěrka nepřečnívá přes okraje; sloupec pod ní je ten pod jejím středem
+    const cw = liz ? liz.clientWidth : 0;
+    const lizLeft = LIZ_POS * (w - cw);
+    const ci = Math.min(N - 1, Math.max(0, Math.floor((lizLeft + cw / 2) / step)));
+    let lizBh = 0;
     for (let i = 0; i < N; i++) {
       const x = i * step + step / 2;
       const near = mx < 0 ? 0 : Math.max(0, 1 - Math.abs(x - mx) / 80);
@@ -63,16 +63,16 @@ document.getElementById("year").textContent = new Date().getFullYear();
         ctx.fillStyle = `hsl(${(i / N) * 360 + t / 20}, 85%, 55%)`;
         ctx.fill();
       }
-      if (i === ci) chamBh = bh;
+      if (i === ci) lizBh = bh;
     }
 
-    // větev chameleona leží na vrcholu sloupce pod ním a chameleon bere jeho barvu
-    if (cham) {
-      cham.style.left = `${chamLeft}px`;
-      const ch = cham.clientHeight;
-      cham.style.bottom = `${(h + chamBh) / 2 - ch * (1 - BRANCH) + CHAM_LIFT}px`;
+    // ještěrka leží na vrcholu sloupce pod sebou a bere jeho barvu
+    if (liz) {
+      liz.style.left = `${lizLeft}px`;
+      const ch = liz.clientHeight;
+      liz.style.bottom = `${(h + lizBh) / 2 - ch * (1 - BASE) + LIZ_LIFT}px`;
       const hue = (ci / N) * 360 + t / 20;
-      cham.style.color =
+      liz.style.color =
         `color-mix(in srgb, hsl(${hue}, 85%, 55%) ${Math.round(glow * 100)}%, ${color})`;
     }
   }

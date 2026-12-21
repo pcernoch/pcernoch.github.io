@@ -103,7 +103,17 @@ section {
   font-size: 13px;
 }
 
-footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 0 40px;
+  color: var(--muted);
+  font-size: 13px;
+}
 
 /* ---------- mobil ---------- */
 @media (max-width: 560px) {

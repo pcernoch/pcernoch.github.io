@@ -1,3 +1,4 @@
+/* ---------- barvy a písma ---------- */
 :root {
   --bg: #f6f3ee;
   --panel: #fffdf9;
@@ -5,11 +6,8 @@
   --text: #24211e;
   --muted: #6f6860;
   --accent: #2f4a7a;
-  --accent-2: #b5542c;
-  --warn: #8a7e70;
-  --serif: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; /* nadpisy */
-  --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;  /* text */
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font: "Space Grotesk", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,74 +18,34 @@
     --text: #ece7df;
     --muted: #a39b90;
     --accent: #5cc4a6;
-    --accent-2: #e8885f;
-    --warn: #a39b90;
   }
 }
 
+/* ---------- základ ---------- */
 * { box-sizing: border-box; }
 
 html { color-scheme: light dark; }
 
 body {
   margin: 0;
-  min-height: 100vh;
   padding: 0 24px;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 16px;
   line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  transition: border-color 0.2s, color 0.2s;
-}
-a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
+main { max-width: 720px; margin: 0 auto; padding: 72px 0 24px; }
 
-/* ---------- stránka ---------- */
-.window { max-width: 720px; margin: 0 auto; }
-.window-body { padding: 72px 0 48px; }
+a { color: var(--accent); text-underline-offset: 3px; }
 
-/* ---------- záhlaví ---------- */
-.wave-wrap {
-  position: relative;
-  margin: 40px 0 36px;
-}
-.wave {
-  display: block;
-  width: 100%;
-  height: 64px;
-  cursor: crosshair;
-}
-.lizard {
-  position: absolute;
-  left: 12%;
-  bottom: 50%;
-  width: 52px;
-  height: auto;
-  color: var(--accent);
-  opacity: 0.45;
-  transform: rotate(-6deg) scaleX(-1); /* zrcadlově otočený, levá strana níž */
-  transform-origin: 50% 96%;  /* otáčí se kolem spodního okraje */
-  pointer-events: none;
-}
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(36px, 7vw, 54px); margin-bottom: 10px; }
+h2 { font-size: 26px; margin-bottom: 20px; }
+h3 { font-size: 20px; }
 
-h1 {
-  margin: 0 0 10px;
-  font-family: var(--serif);
-  font-size: clamp(36px, 7vw, 54px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.role { margin: 2px 0; color: var(--muted); font-size: 16px; }
+.role { margin: 2px 0; color: var(--muted); }
 
 /* ---------- sekce ---------- */
 section {
@@ -99,37 +57,9 @@ section {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-h2 {
-  margin: 0 0 20px;
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-.hash { display: none; }
-
-/* ---------- časová osa ---------- */
-.job {
-  position: relative;
-  margin-left: 6px;
-  padding: 0 0 28px 28px;
-  border-left: 1px solid var(--border);
-}
+/* ---------- zkušenosti ---------- */
+.job { padding: 0 0 28px 24px; border-left: 2px solid var(--border); }
 .job:last-child { padding-bottom: 0; }
-.job::before {
-  content: "";
-  position: absolute;
-  left: -6px;
-  top: 8px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent);
-  transition: background 0.2s;
-}
-.job:hover::before { background: var(--accent); }
 
 .job-head {
   display: flex;
@@ -138,19 +68,10 @@ h2 {
   align-items: baseline;
   gap: 2px 16px;
 }
-h3 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--text);
-}
-.date { color: var(--warn); font-family: var(--mono); font-size: 12.5px; }
-.company { margin: 0 0 8px; color: var(--accent); font-size: 15px; font-weight: 500; }
+.date { color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.company { margin: 0 0 8px; color: var(--accent); font-weight: 500; }
 
-.job ul { margin: 0; padding-left: 0; list-style: none; }
-.job li { position: relative; padding-left: 18px; }
-.job li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+.job ul { margin: 0; padding-left: 18px; }
 
 /* ---------- dovednosti ---------- */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -158,31 +79,23 @@ h3 {
   padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--panel);
-  color: var(--text);
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
 
 /* ---------- mobil ---------- */
 @media (max-width: 560px) {
-  body { padding: 0 18px; font-size: 15px; }
-  .window-body { padding-top: 40px; }
-  section { margin-top: 48px; }
+  body { padding: 0 16px; font-size: 15px; }
+  main { padding-top: 40px; }
+  section { margin-top: 28px; padding: 20px; }
 }
 
 /* ---------- tisk ---------- */
 @media print {
   body { background: #fff; padding: 0; }
-  .window-body { padding: 0; }
-  .wave, footer { display: none; }
-  a { color: #000; border: none; }
+  main { padding: 0; }
+  section { border: none; box-shadow: none; padding: 0; }
+  footer { display: none; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
-a.thesis { color: var(--accent); border-bottom-color: var(--accent); }
-a.thesis:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }

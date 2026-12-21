@@ -72,6 +72,8 @@ a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
   height: auto;
   color: var(--accent);
   opacity: 0.45;
+  transform: rotate(-6deg);   /* záporné = levá strana níž */
+  transform-origin: 50% 53%;  /* otáčí se kolem větve */
   pointer-events: none;
 }
 

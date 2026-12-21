@@ -253,7 +253,7 @@
         let t = 0;
         let glow = 0; // 0 = zelená, 1 = plná duha (plynule se mění)
         const cham = document.querySelector(".chameleon");
-        const CHAM_POS = 0.14; // kde na vlně chameleon stojí (0 = vlevo, 1 = vpravo)
+        const CHAM_POS = 0.05; // kde na vlně chameleon stojí (0 = vlevo, 1 = vpravo)
 
         function draw() {
           const target = mx >= 0 ? 1 : 0;
@@ -297,7 +297,7 @@
           if (cham) {
             const cx = ci * step + step / 2;
             cham.style.left = `${cx - cham.clientWidth / 2}px`;
-            cham.style.bottom = `${(h + chamBh) / 2 - 2}px`;
+            cham.style.bottom = `${(h + chamBh) / 2 - 6}px`;
             const hue = (ci / N) * 360 + t / 20;
             cham.style.color =
               `color-mix(in srgb, hsl(${hue}, 85%, 55%) ${Math.round(glow * 100)}%, ${color})`;

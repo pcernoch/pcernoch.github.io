@@ -20,7 +20,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
   let t = 0;
   let glow = 0; // 0 = zelená, 1 = plná duha (plynule se mění)
   const cham = document.querySelector(".chameleon");
-  const CHAM_POS = 0; // kde na vlně chameleon stojí (0 = úplně vlevo, 1 = úplně vpravo)
+  const CHAM_POS = 1; // kde na vlně chameleon stojí (0 = úplně vlevo, 1 = úplně vpravo)
+  const CHAM_LIFT = 4; // o kolik pixelů je větev nad vrcholem sloupce
   // větev je v kresbě zhruba v 53 % výšky obrázku (271 z 512), ocas visí pod ní
   const BRANCH = 271 / 512;
 
@@ -69,7 +70,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if (cham) {
       cham.style.left = `${chamLeft}px`;
       const ch = cham.clientHeight;
-      cham.style.bottom = `${(h + chamBh) / 2 - ch * (1 - BRANCH)}px`;
+      cham.style.bottom = `${(h + chamBh) / 2 - ch * (1 - BRANCH) + CHAM_LIFT}px`;
       const hue = (ci / N) * 360 + t / 20;
       cham.style.color =
         `color-mix(in srgb, hsl(${hue}, 85%, 55%) ${Math.round(glow * 100)}%, ${color})`;

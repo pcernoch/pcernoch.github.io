@@ -21,7 +21,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   let glow = 0; // 0 = zelená, 1 = plná duha (plynule se mění)
   const cham = document.querySelector(".chameleon");
   const CHAM_POS = 1; // kde na vlně chameleon stojí (0 = úplně vlevo, 1 = úplně vpravo)
-  const CHAM_LIFT = 4; // o kolik pixelů je větev nad vrcholem sloupce
+  const CHAM_LIFT = 8; // o kolik pixelů je větev nad vrcholem sloupce
   // větev je v kresbě zhruba v 53 % výšky obrázku (271 z 512), ocas visí pod ní
   const BRANCH = 271 / 512;
 

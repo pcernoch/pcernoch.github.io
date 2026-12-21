@@ -4,7 +4,7 @@
   --border: #e2dcd2;
   --text: #24211e;
   --muted: #6f6860;
-  ---accent: #c7994a;
+  --accent: #2f4a7a;
   --accent-2: #b5542c;
   --warn: #8a7e70;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -72,7 +72,7 @@ a:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
   height: auto;
   color: var(--accent);
   opacity: 0.45;
-  transform: rotate(-6deg);   /* záporné = levá strana níž */
+  transform: rotate(6deg);    /* kladné = pravá strana níž */
   transform-origin: 50% 53%;  /* otáčí se kolem větve */
   pointer-events: none;
 }

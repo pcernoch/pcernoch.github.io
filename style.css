@@ -8,8 +8,8 @@
   --accent: #2f4a7a;
   --glass: rgba(255, 253, 249, 0.55);
   --glass-edge: rgba(255, 255, 255, 0.7);
-  --blob1: rgba(47, 74, 122, 0.22);
-  --blob2: rgba(31, 111, 92, 0.18);
+  --blob1: rgba(47, 74, 122, 0.16);
+  --blob2: rgba(31, 111, 92, 0.13);
   --font: "Space Grotesk", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
@@ -21,11 +21,11 @@
     --border: #2f2c27;
     --text: #ece7df;
     --muted: #a39b90;
-    --accent: #5cc4a6;
+    --accent: #e0a070;
     --glass: rgba(28, 27, 24, 0.55);
     --glass-edge: rgba(255, 255, 255, 0.08);
-    --blob1: rgba(92, 196, 166, 0.16);
-    --blob2: rgba(47, 74, 122, 0.35);
+    --blob1: rgba(92, 196, 166, 0.12);
+    --blob2: rgba(47, 74, 122, 0.25);
   }
 }
 
@@ -41,6 +41,7 @@ body {
   background:
     radial-gradient(circle at 15% 20%, var(--blob1), transparent 40%),
     radial-gradient(circle at 85% 70%, var(--blob2), transparent 45%),
+    radial-gradient(circle at 85% 10%, var(--blob2), transparent 40%),
     var(--bg);
   background-attachment: fixed;
   color: var(--text);
@@ -65,7 +66,7 @@ section {
   margin-top: 40px;
   padding: 28px 32px;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid var(--glass-edge);
   border-radius: 16px;

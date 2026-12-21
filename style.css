@@ -168,3 +168,5 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 2
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
 }
+a.thesis { color: var(--accent); border-bottom-color: var(--accent); }
+a.thesis:hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }

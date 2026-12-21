@@ -12,9 +12,22 @@
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311;
+    --panel: #1c1b18;
+    --border: #2f2c27;
+    --text: #ece7df;
+    --muted: #a39b90;
+    --accent: #5cc4a6;
+    --accent-2: #e8885f;
+    --warn: #a39b90;
+  }
+}
+
 * { box-sizing: border-box; }
 
-html { color-scheme: light; }
+html { color-scheme: light dark; }
 
 body {
   margin: 0;
@@ -68,6 +81,7 @@ section {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 h2 {
